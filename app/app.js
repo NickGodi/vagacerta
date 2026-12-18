@@ -1,4 +1,4 @@
-// VagaCerta App (PWA) v1.0 — mesma lógica de extração/nota da extensão, 100% local.
+// VagaCerta App (PWA) v1.1 — mesma lógica de extração/nota da extensão, 100% local.
 // Suporte via Web3Forms (chave pública, não expõe o e-mail do dono).
 const SUPORTE_ACCESS_KEY = "11015437-89df-4638-8fda-fa6cdf2e4116";
 const LINKS_PAGAMENTO = { mensal: "https://link.infinitepay.io/x1nick/VC1D-MzbfOQNiVK-14,90", vitalicio: "https://link.infinitepay.io/x1nick/VC1D-GX1W6jMXy4-149,90" };
@@ -90,6 +90,7 @@ function salvarCriterios(msg) {
   cfg = lerDaTela();
   localStorage.setItem("vc-criterios", JSON.stringify(cfg));
   $("criteriosStatus").textContent = msg || "Critérios salvos ✅";
+  sincronizarEnviar();
 }
 $("salvar").addEventListener("click", () => salvarCriterios());
 const PRESETS = {
@@ -387,3 +388,92 @@ mostrarPlano();
 const params = new URLSearchParams(location.search);
 const compartilhado = [params.get("titulo"), params.get("texto"), params.get("link")].filter(Boolean).join("\n");
 if (compartilhado) { $("entrada").value = compartilhado; $("analisar").click(); }
+
+// --- 📱 Conexão com a extensão por QR de uso único + sincronização ---
+// O QR da extensão abre o app com ?parear=CODIGO&servidor=URL. O código é
+// resgatado uma única vez no servidor e vira um token guardado no celular;
+// depois critérios, plano e histórico sincronizam pela mesma conta.
+const SERVIDOR_URL = "https://vagacerta-servidor.onrender.com"; // servidor publicado
+let conexao = lerJSON("vc-conexao", null); // { token, accountId, servidor }
+function servidorAtual() {
+  return ((conexao && conexao.servidor) || SERVIDOR_URL || "").replace(/\/$/, "");
+}
+async function apiServidor(rota, opcoes) {
+  const resp = await fetch(servidorAtual() + rota, Object.assign({
+    headers: { "Content-Type": "application/json",
+      ...(conexao && conexao.token ? { Authorization: "Bearer " + conexao.token } : {}) }
+  }, opcoes || {}));
+  const dados = await resp.json().catch(() => null);
+  if (!resp.ok || !dados || dados.ok !== true) throw new Error((dados && dados.erro) || ("HTTP " + resp.status));
+  return dados;
+}
+function mostrarConexao(texto) {
+  $("conexaoStatus").textContent = texto;
+  $("desconectarApp").classList.toggle("oculto", !conexao);
+}
+function aplicarDadosSincronizados(dados) {
+  const d = (dados && dados.dados) || {};
+  if (d.criterios) {
+    cfg = Object.assign({}, PADROES, d.criterios);
+    localStorage.setItem("vc-criterios", JSON.stringify(cfg));
+    aplicarNaTela(cfg);
+  }
+  if (d.plano) {
+    plano = d.plano;
+    localStorage.setItem("vc-plano", JSON.stringify(plano));
+    mostrarPlano();
+  }
+  if (Array.isArray(d.historico) && d.historico.length) {
+    localStorage.setItem("vc-historico", JSON.stringify(d.historico));
+    mostrarHistorico();
+  }
+}
+async function sincronizarEnviar() {
+  if (!conexao || !servidorAtual()) return;
+  try {
+    await apiServidor("/api/sync", { method: "PUT", body: JSON.stringify({
+      criterios: cfg, plano, historico: lerJSON("vc-historico", []) }) });
+  } catch (_) { /* offline: tenta de novo no próximo salvar/abrir */ }
+}
+async function sincronizarReceber() {
+  if (!conexao || !servidorAtual()) return;
+  try {
+    const dados = await apiServidor("/api/sync");
+    aplicarDadosSincronizados(dados);
+    mostrarConexao("✅ Conectado com a extensão — critérios, plano e histórico sincronizados.");
+  } catch (_) {
+    mostrarConexao("Conectado, mas não foi possível sincronizar agora.");
+  }
+}
+$("desconectarApp").addEventListener("click", async () => {
+  try { await apiServidor("/api/desconectar", { method: "POST", body: "{}" }); } catch (_) {}
+  conexao = null;
+  localStorage.removeItem("vc-conexao");
+  mostrarConexao("Desconectado. Escaneie um novo QR na extensão para conectar de novo.");
+});
+(async function iniciarConexao() {
+  const params = new URLSearchParams(location.search);
+  const codigo = params.get("parear");
+  const servidor = params.get("servidor");
+  if (codigo && servidor) {
+    // Limpa o código da barra de endereço antes de qualquer coisa.
+    history.replaceState(null, "", location.pathname);
+    mostrarConexao("Conectando com a extensão...");
+    try {
+      conexao = { servidor: servidor.replace(/\/$/, "") };
+      const dados = await apiServidor("/api/pareamento/resgatar", { method: "POST",
+        body: JSON.stringify({ codigo, dispositivo: "Celular (app)" }) });
+      conexao = { token: dados.token, accountId: dados.accountId, servidor: servidor.replace(/\/$/, "") };
+      localStorage.setItem("vc-conexao", JSON.stringify(conexao));
+      aplicarDadosSincronizados(dados);
+      mostrarConexao("✅ Conectado! Este QR já foi usado e não funciona de novo. Critérios, plano e histórico sincronizados.");
+      sincronizarEnviar();
+      return;
+    } catch (_) {
+      conexao = lerJSON("vc-conexao", null);
+      mostrarConexao("❌ QR inválido, expirado ou já usado. Gere outro na extensão e escaneie de novo.");
+      return;
+    }
+  }
+  if (conexao) sincronizarReceber();
+})();
