@@ -1,0 +1,35 @@
+:root{--verde:#0d544a;--verde-escuro:#093f37;--ambar:#d97706;--fundo:#f2f5f3;--cartao:#fff;--texto:#1c2b27;--suave:#5c6f68;--borda:#d8e2dc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--verde);color:#fff;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+header img{border-radius:10px}header h1{margin:0;font-size:20px}header p{margin:0;font-size:12px;opacity:.85}
+.badge{margin-left:auto;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}.badge.pro{background:var(--ambar)}
+main{max-width:640px;margin:0 auto;padding:14px}
+.painel{display:none}.painel.ativo{display:block}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(13,84,74,.07)}
+h2{margin:0 0 10px;font-size:17px}.ajuda{color:var(--suave);font-size:13px;line-height:1.45}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0}input,select,textarea{width:100%;margin-top:5px;padding:11px;border:1px solid var(--borda);border-radius:10px;font:inherit;font-weight:400;background:#fff;color:var(--texto)}
+textarea{resize:vertical}fieldset{border:1px solid var(--borda);border-radius:10px;margin:10px 0}legend{font-size:13px;font-weight:600;padding:0 6px}
+.check{display:flex;align-items:center;gap:8px;font-weight:500}.check input{width:auto;margin:0}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:420px){.grade2{grid-template-columns:1fr}}
+button{font:inherit;font-weight:600;border:1px solid var(--borda);background:#fff;color:var(--verde);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:48px}
+button:active{transform:scale(.99)}button:disabled{opacity:.55}
+.primario{width:100%;background:var(--verde);border-color:var(--verde);color:#fff;margin-top:10px}
+.primario:hover{background:var(--verde-escuro)}
+.botoes{display:flex;gap:10px;margin-top:10px}.botoes button{flex:1}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.preset{font-size:13px;padding:9px 11px;min-height:40px}
+.status{font-size:13px;min-height:18px;margin:8px 0 0}.status.erro{color:#b3261e}
+.oculto{display:none!important}
+.nota-linha{display:flex;align-items:center;gap:12px}.nota-barra{flex:1;height:12px;background:#e3ebe6;border-radius:999px;overflow:hidden}
+.nota-barra i{display:block;height:100%;background:var(--verde);border-radius:999px;transition:width .4s}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:14px;line-height:1.55;background:#f7faf8;border:1px solid var(--borda);border-radius:12px;padding:12px}
+.plano{border:1px solid var(--borda);border-radius:14px;padding:14px;margin:12px 0}.plano h3{margin:0}.plano p{color:var(--suave);font-size:14px;line-height:1.45}
+.plano .preco{font-size:24px;font-weight:800;color:var(--verde);margin:6px 0}.plano .preco small{font-size:13px;font-weight:500;color:var(--suave)}
+.plano.destaque{border-color:var(--verde);border-width:2px}.plano.vitalicio{border-color:var(--ambar)}.plano.vitalicio .primario{background:var(--ambar);border-color:var(--ambar)}
+.pro-tag{background:var(--ambar);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle}
+#historico{list-style:none;margin:0;padding:0}#historico li{padding:9px 0;border-bottom:1px solid var(--borda);font-size:14px}#historico li:last-child{border-bottom:0}
+#historico small{color:var(--suave);display:block}
+.instalar{width:100%;background:var(--verde);color:#fff;border-color:var(--verde)}
+.rodape{color:var(--suave);font-size:12px;line-height:1.5;text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--borda);padding-bottom:env(safe-area-inset-bottom)}
+nav .aba{border:0;border-radius:0;background:none;color:var(--suave);font-size:12px;padding:8px 0 10px;min-height:60px}
+nav .aba span{display:block;font-size:20px;margin-bottom:2px}nav .aba.ativa{color:var(--verde);font-weight:800}

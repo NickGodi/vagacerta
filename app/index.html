@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VagaCerta</title>
+<meta name="description" content="Resuma vagas e veja a nota de encaixe para o seu perfil.">
+<meta name="theme-color" content="#0d544a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon-192.png" alt="" width="44" height="44">
+  <div><h1>VagaCerta</h1><p>Resumo inteligente de vagas</p></div>
+  <span id="planoBadge" class="badge">Grátis</span>
+</header>
+
+<main>
+  <!-- ANALISAR -->
+  <section id="aba-analisar" class="painel ativo">
+    <div class="cartao">
+      <h2>🔍 Analisar vaga</h2>
+      <p class="ajuda">Cole o <strong>texto da vaga</strong> (copie do anúncio) ou o <strong>link</strong>. Dica: no celular, use <em>Compartilhar → VagaCerta</em> direto do site da vaga.</p>
+      <textarea id="entrada" rows="7" placeholder="Cole aqui o texto ou o link da vaga..."></textarea>
+      <button id="analisar" class="primario">Analisar vaga</button>
+      <p id="analisarStatus" class="status" role="status"></p>
+    </div>
+    <div id="resultado" class="cartao oculto">
+      <div class="nota-linha"><div class="nota-barra"><i id="notaBarra"></i></div><strong id="notaTexto"></strong></div>
+      <pre id="resumo"></pre>
+      <div class="botoes">
+        <button id="copiar">📋 Copiar resumo</button>
+        <button id="compartilhar">📤 Compartilhar</button>
+      </div>
+    </div>
+    <div id="historicoCartao" class="cartao oculto">
+      <h2>🕘 Histórico <span class="pro-tag">Pro</span></h2>
+      <ul id="historico"></ul>
+    </div>
+    <button id="instalar" class="instalar oculto">📲 Instalar o app na tela inicial</button>
+  </section>
+
+  <!-- CRITÉRIOS -->
+  <section id="aba-criterios" class="painel">
+    <div class="cartao">
+      <h2>🎯 Seus critérios</h2>
+      <div class="presets">
+        <button class="preset" data-preset="estagioPerto">🎓 Estágio perto de casa</button>
+        <button class="preset" data-preset="remotoBemPago">🏠 Remoto bem pago</button>
+        <button class="preset" data-preset="qualquerBoa">⭐ Qualquer vaga boa</button>
+      </div>
+      <label>Cidade/bairro base<input id="base" type="text"></label>
+      <div class="grade2">
+        <label>Distância máxima (km)<input id="distanciaMaximaKm" type="number" min="0"></label>
+        <label>Formato preferido<select id="formatoPreferido"><option value="qualquer">Qualquer</option><option value="presencial">Presencial</option><option value="híbrido">Híbrido</option><option value="remoto">Remoto</option></select></label>
+        <label>Salário mínimo (R$)<input id="salarioMinimo" type="number" min="0"></label>
+        <label>Salário ideal (R$)<input id="salarioIdeal" type="number" min="0"></label>
+        <label>Escala preferida<select id="escalaPreferida"><option value="5x2">5x2</option><option value="qualquer">Qualquer</option><option value="6x1">6x1</option></select></label>
+        <label>Nível procurado<select id="nivelPreferido"><option value="estágio">Estágio</option><option value="júnior">Júnior</option><option value="pleno">Pleno</option><option value="sênior">Sênior</option><option value="qualquer">Qualquer</option></select></label>
+        <label>Inglês máximo<select id="inglesMaximo"><option value="nenhum">Nenhum</option><option value="básico">Básico</option><option value="intermediário">Intermediário</option><option value="avançado">Avançado</option><option value="fluente">Fluente</option></select></label>
+        <label class="check"><input id="aceita6x1" type="checkbox"> Aceito escala 6x1</label>
+      </div>
+      <label>Áreas de interesse (separe por vírgula)<input id="areas" type="text"></label>
+      <label>🚫 Palavras para evitar<input id="evitar" type="text"></label>
+      <fieldset><legend>🎁 Benefícios indispensáveis</legend>
+        <label class="check"><input id="beneficioVT" type="checkbox"> Vale-transporte</label>
+        <label class="check"><input id="beneficioVRVA" type="checkbox"> VR/VA</label>
+        <label class="check"><input id="beneficioSaude" type="checkbox"> Plano de saúde</label>
+      </fieldset>
+      <button id="salvar" class="primario">Salvar critérios</button>
+      <p id="criteriosStatus" class="status" role="status"></p>
+      <div class="botoes">
+        <button id="exportar">💾 Exportar</button>
+        <button id="importarBtn">📂 Importar</button>
+        <input id="importar" type="file" accept="application/json" class="oculto">
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANO -->
+  <section id="aba-plano" class="painel">
+    <div class="cartao">
+      <h2>💎 Planos</h2>
+      <p id="planoStatus" class="status"></p>
+      <div class="plano">
+        <h3>Grátis</h3><p class="preco">R$ 0</p>
+        <p>Resumo da vaga, nota de encaixe explicada, alertas básicos e copiar resumo.</p>
+      </div>
+      <div class="plano destaque">
+        <h3>Pro mensal</h3><p class="preco">R$ 14,90 <small>/ 30 dias</small></p>
+        <p>Detector avançado de vaga falsa, histórico de vagas analisadas e recursos Pro. Sem renovação automática.</p>
+        <button id="comprarMensal" class="primario">Assinar o Pro</button>
+      </div>
+      <div class="plano vitalicio">
+        <h3>👑 Vitalício</h3><p class="preco">R$ 149,90 <small>pagamento único</small></p>
+        <p>Tudo do Pro desbloqueado para sempre, sem mensalidade.</p>
+        <button id="comprarVitalicio" class="primario">Comprar a ferramenta</button>
+      </div>
+      <p class="ajuda">Pagamento via InfinitePay (Pix ou cartão). Depois de pagar, você recebe um código de ativação.</p>
+    </div>
+    <div class="cartao">
+      <h2>🔑 Já paguei — ativar</h2>
+      <label>Código de ativação<input id="codigo" type="text" placeholder="VC1-M-XXXXXX-XX" autocapitalize="characters"></label>
+      <button id="ativar" class="primario">Ativar</button>
+      <p id="ativacaoStatus" class="status" role="status"></p>
+    </div>
+  </section>
+
+  <!-- SUPORTE -->
+  <section id="aba-suporte" class="painel">
+    <div class="cartao">
+      <h2>💬 Pedido ou dúvida</h2>
+      <p class="ajuda">Mande sua mensagem que o desenvolvedor recebe por e-mail e responde para você.</p>
+      <label>Tipo<select id="suporteTipo"><option>Pedido</option><option>Dúvida</option><option>Problema</option></select></label>
+      <label>Seu nome<input id="suporteNome" type="text" autocomplete="name"></label>
+      <label>E-mail para resposta<input id="suporteEmail" type="email" autocomplete="email"></label>
+      <label>Mensagem<textarea id="suporteMensagem" rows="5"></textarea></label>
+      <button id="suporteEnviar" class="primario">Enviar</button>
+      <p id="suporteStatus" class="status" role="status"></p>
+    </div>
+    <p class="rodape">VagaCerta é uma ferramenta independente, sem vínculo com os sites de vagas. O resumo é gerado no seu celular; confira sempre a vaga original.</p>
+  </section>
+</main>
+
+<nav>
+  <button class="aba ativa" data-aba="analisar"><span>🔍</span>Analisar</button>
+  <button class="aba" data-aba="criterios"><span>🎯</span>Critérios</button>
+  <button class="aba" data-aba="plano"><span>💎</span>Plano</button>
+  <button class="aba" data-aba="suporte"><span>💬</span>Suporte</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
