@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Política de Privacidade — VagaCerta</title>
-<meta name="description" content="Política de privacidade da extensão VagaCerta para Google Chrome: seus critérios ficam só no seu navegador; a única informação que sai é a mensagem que você enviar pela aba Suporte.">
+<meta name="description" content="Como o VagaCerta usa os dados: resumo local, critérios que podem sincronizar pelo Chrome e formulário opcional de suporte.">
 <link rel="icon" type="image/png" href="icon128.png">
 <style>
   :root{
@@ -62,34 +62,16 @@
 
   <h2>Resumo em uma frase</h2>
   <div class="resumo">
-    <p>O VagaCerta funciona localmente no seu navegador: seus critérios, seu
-    histórico de vagas vistas e o resumo de cada vaga ficam só no seu
-    computador. A única informação que sai do seu navegador é a mensagem que
-    você mesmo escrever e enviar pela aba <strong>Suporte</strong>, caso decida usá-la.</p>
+    <p>O resumo das vagas é feito no seu navegador. Seus critérios podem sincronizar entre dispositivos pelo Chrome. O histórico e o estado do plano ficam no navegador. Ao enviar uma mensagem pela aba <strong>Suporte</strong>, os dados preenchidos vão ao desenvolvedor via Web3Forms.</p>
   </div>
 
-  <h2>Dados que ficam só no seu navegador</h2>
-  <p>Os dados abaixo são salvos localmente, no armazenamento da extensão no seu
-  próprio navegador (<code>chrome.storage</code>), e <strong>não são enviados para nenhum
-  servidor</strong>:</p>
-  <ul>
-    <li><strong>Seus critérios de busca</strong>: cidade/bairro base, distância máxima,
-      formato preferido (presencial, híbrido ou remoto), salário mínimo e
-      ideal, escala preferida, nível procurado, nível de inglês, áreas de
-      interesse, palavras para evitar e benefícios indispensáveis.</li>
-    <li><strong>Histórico de vagas vistas</strong> (recurso do plano Pro).</li>
-    <li><strong>Status do seu plano</strong> (Grátis, Pro ou Vitalício) e o código de
-      ativação que você colar na extensão.</li>
-    <li><strong>Preferências da extensão</strong>, como ligar ou desligar o painel na página.</li>
-  </ul>
-  <p>O conteúdo da página da vaga (título, salário, benefícios, requisitos
-  etc.) é lido e resumido <strong>localmente, no seu navegador</strong>, apenas para
-  mostrar o painel e calcular a nota de encaixe. Esse conteúdo não é
-  enviado, copiado nem armazenado fora do seu computador.</p>
-  <p>Você pode apagar esses dados a qualquer momento removendo a extensão do
-  Chrome ou limpando os dados dela nas configurações do navegador. Como os
-  dados nunca saíram do seu computador, não há cópia deles conosco para
-  excluir.</p>
+  <h2>Critérios e preferências sincronizados pelo Chrome</h2>
+  <p>Os critérios informados (como cidade ou bairro de referência, distância, formato de trabalho, salário desejado, escala, nível, inglês, áreas, palavras e benefícios) e as preferências do painel são salvos com <code>chrome.storage.sync</code>. Se a sincronização estiver ativa, o Chrome pode copiá-los entre dispositivos do seu perfil. A extensão não envia esses dados para um servidor do VagaCerta.</p>
+
+  <h2>Dados processados e armazenados no navegador</h2>
+  <p>O VagaCerta lê os anúncios nos portais compatíveis para montar o resumo e calcular a nota. O histórico de vagas vistas, as configurações e os registros de alertas e o estado da ativação do plano são mantidos no armazenamento local da extensão. O histórico não é enviado ao desenvolvedor.</p>
+  <p>Quando você ativa alertas, a extensão consulta os portais de vagas compatíveis para identificar novos anúncios. Os portais recebem as requisições da consulta, como em outros acessos a seus serviços.</p>
+  <p>Você pode alterar os critérios na extensão, gerenciar a sincronização nas configurações do Chrome e remover os dados locais da extensão ao desinstalá-la.</p>
 
   <h2>Dados coletados quando você usa o Suporte</h2>
   <p>A aba <strong>Suporte</strong> da extensão tem um formulário para pedidos, dúvidas e
@@ -97,7 +79,7 @@
   formulário</strong>, os dados que você digitar são transmitidos:</p>
   <ul>
     <li>tipo da mensagem (pedido, dúvida ou problema);</li>
-    <li>seu nome (se você informar);</li>
+    <li>seu nome;</li>
     <li>seu e-mail, para podermos responder;</li>
     <li>o texto da sua mensagem.</li>
   </ul>
@@ -106,8 +88,6 @@
   dados são usados <strong>somente para ler e responder à sua mensagem</strong>. Não são
   usados para propaganda, não são compartilhados com terceiros além do
   serviço de repasse citado e não são vendidos.</p>
-  <p>Se você nunca usar a aba Suporte, nenhum dado seu é coletado ou
-  transmitido pela extensão.</p>
 
   <h2>Pagamentos</h2>
   <p>Os planos Pro (R$ 14,90 por 30 dias) e Vitalício (R$ 149,90, pagamento
@@ -121,7 +101,7 @@
   <h2>O que não fazemos</h2>
   <ul>
     <li><strong>Não vendemos dados</strong> de ninguém, para ninguém.</li>
-    <li><strong>Não fazemos rastreamento</strong> (tracking) da sua navegação.</li>
+    <li><strong>Não monitoramos sua navegação geral.</strong> O histórico local do VagaCerta se limita às vagas processadas pela extensão.</li>
     <li><strong>Não usamos</strong> cookies de publicidade, analytics ou ferramentas de
       monitoramento de comportamento.</li>
     <li><strong>Não lemos</strong> páginas fora dos sites de vagas suportados listados na
@@ -130,11 +110,12 @@
       repasse técnico pelo Web3Forms descrito acima.</li>
   </ul>
 
+  <p>O uso dos dados pela extensão se limita à análise e aos alertas de vagas e ao suporte solicitado, de acordo com os requisitos de Uso Limitado da <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use/">Chrome Web Store</a>. Esses dados não são usados para publicidade personalizada, análise de crédito nem empréstimos.</p>
+
   <h2>Permissões da extensão</h2>
   <p>Para funcionar, a extensão pede estas permissões do Chrome:</p>
   <ul>
-    <li><strong>Armazenamento (storage)</strong>: salvar seus critérios, histórico e plano
-      localmente no navegador.</li>
+    <li><strong>Armazenamento (storage)</strong>: salvar critérios e preferências com a sincronização do Chrome e manter histórico, alertas e plano no armazenamento local.</li>
     <li><strong>Alarmes (alarms) e Notificações (notifications)</strong>: verificar
       periodicamente e avisar sobre vagas novas no seu perfil (recurso Pro).</li>
     <li><strong>Acesso aos sites de vagas suportados</strong>: ler o texto da página da vaga
