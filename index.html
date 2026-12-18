@@ -157,6 +157,11 @@ const LINKS_PAGAMENTO = { mensal: "https://link.infinitepay.io/x1nick/VC1D-MzbfO
   figure.captura.alta img{max-height:520px;width:auto}
   figcaption{padding:16px 20px;color:var(--texto-suave);font-size:.93rem}
   figcaption strong{color:var(--verde-escuro);display:block;margin-bottom:2px}
+  .galeria-grupo{margin-top:48px}
+  .galeria-grupo:first-of-type{margin-top:40px}
+  .galeria-grupo h3{font-size:1.25rem;margin-bottom:6px}
+  .galeria-grupo p{color:var(--texto-suave);font-size:.97rem}
+  .galeria-grupo .capturas-grade{margin-top:24px}
 
   /* ---------- sites ---------- */
   .sites{background:var(--verde);color:#fff}
@@ -434,7 +439,10 @@ const LINKS_PAGAMENTO = { mensal: "https://link.infinitepay.io/x1nick/VC1D-MzbfO
       <h2>Veja por dentro</h2>
       <p class="subtitulo">Capturas reais da extensão, sem maquiagem: é exatamente assim que ela aparece no seu Chrome.</p>
 
-      <div class="capturas-grade">
+      <div class="galeria-grupo">
+        <h3>No dia a dia</h3>
+        <p>O painel na vaga, seus critérios, os planos e o suporte — tudo dentro da extensão.</p>
+        <div class="capturas-grade">
         <figure class="captura">
           <div class="moldura">
             <img src="04-painel-vaga-boa.png" alt="Painel do VagaCerta numa vaga boa: nota 100 de 100, salário, benefícios e detalhamento dos pontos" loading="lazy">
@@ -474,6 +482,73 @@ const LINKS_PAGAMENTO = { mensal: "https://link.infinitepay.io/x1nick/VC1D-MzbfO
             Comprou? Cole o código de ativação na própria extensão e pronto.
           </figcaption>
         </figure>
+
+        <figure class="captura alta">
+          <div class="moldura">
+            <img src="03-popup-suporte.png" alt="Aba Suporte do VagaCerta, com formulário para enviar pedido, dúvida ou problema sem expor e-mail" loading="lazy">
+          </div>
+          <figcaption>
+            <strong>Suporte sem sair da extensão</strong>
+            Pedido, dúvida ou problema direto pelo popup, com resposta no seu e-mail.
+          </figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <div class="galeria-grupo">
+        <h3>Plano Pro em ação</h3>
+        <p>Alertas de vaga nova, detector avançado, histórico e ativação por código.</p>
+        <div class="capturas-grade">
+          <figure class="captura alta">
+            <div class="moldura">
+              <img src="pro-01-plano-pro-ativo.png" alt="Aba Plano do VagaCerta com o Pro ativo e a data de validade" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Pro ativo</strong>
+              Selo Pro no topo e validade visível na aba Plano.
+            </figcaption>
+          </figure>
+
+          <figure class="captura alta">
+            <div class="moldura">
+              <img src="pro-02-alertas.png" alt="Aba Alertas do VagaCerta ligada, com frequência, nota mínima, limite por dia e horário silencioso" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Alertas de vagas novas</strong>
+              Você escolhe frequência, nota mínima, limite por dia e horário silencioso.
+            </figcaption>
+          </figure>
+
+          <figure class="captura">
+            <div class="moldura">
+              <img src="pro-03-notificacao.png" alt="Notificação do Chrome avisando uma vaga nova com nota 95 de 100" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Notificação de vaga nova</strong>
+              A vaga boa chega até você, com a nota, sem ficar atualizando site.
+            </figcaption>
+          </figure>
+
+          <figure class="captura">
+            <div class="moldura">
+              <img src="pro-04-painel-pro.png" alt="Painel do VagaCerta no plano Pro, com detector avançado, distância e nota explicada" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Painel com recursos Pro</strong>
+              Detector avançado de vaga falsa, distância e histórico de vagas vistas.
+            </figcaption>
+          </figure>
+
+          <figure class="captura alta">
+            <div class="moldura">
+              <img src="pro-05-ativar-sucesso.png" alt="Aba Ativar do VagaCerta confirmando o Pro ativado por código" loading="lazy">
+            </div>
+            <figcaption>
+              <strong>Ativação por código</strong>
+              Pagou, colou o código, Pro liberado na hora.
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
